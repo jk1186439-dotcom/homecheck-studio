@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>验房哨 HomeCheck · 收房租房自验清单</title>
+<meta name="description" content="纯本地离线验房清单：四种模板、必查项防漏检守卫、整改清单与报告生成，地址照片不出本机。">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hero">
+  <div class="logo" aria-hidden="true">哨</div>
+  <div>
+    <h1>验房哨 <span>HomeCheck</span></h1>
+    <p>收房 · 二手房 · 租房交接自验清单。必查项没查完，不下结论。</p>
+  </div>
+</header>
+<main>
+  <section class="card" aria-label="房屋信息">
+    <div class="grid2">
+      <label>房屋代号（勿填完整地址）<input id="mTitle" maxlength="60" placeholder="如：城东新房 3栋"></label>
+      <label>验房日期<input id="mDate" type="date"></label>
+      <label>验房类型<select id="mType"></select></label>
+      <label>面积㎡ / 户型<div class="inline"><input id="mArea" inputmode="decimal" placeholder="89"><input id="mRooms" placeholder="三室两厅"></div></label>
+    </div>
+    <div class="row wrap">
+      <button id="btnSample" class="ghost">载入虚构示例</button>
+      <button id="btnReset" class="ghost danger">清空重开</button>
+      <span class="hint">全部数据只存本机浏览器，可离线使用。</span>
+    </div>
+  </section>
+
+  <section class="card" aria-label="总览">
+    <div class="stats" id="stats"></div>
+    <div class="bar" role="progressbar" aria-label="检查覆盖率"><i id="barFill"></i></div>
+    <p id="verdict" class="verdict" role="status"></p>
+  </section>
+
+  <section class="card" aria-label="筛选与批量">
+    <div class="row wrap" id="filters" role="group" aria-label="筛选">
+      <button data-f="all" class="chip on">全部</button>
+      <button data-f="todo" class="chip">只看未查</button>
+      <button data-f="issue" class="chip">只看问题</button>
+      <button data-f="must" class="chip">只看必查</button>
+      <input id="search" type="search" placeholder="搜索检查项…" aria-label="搜索检查项">
+    </div>
+    <details>
+      <summary>粘贴导入问题 / 添加自定义检查项</summary>
+      <label>每行一条：检查项关键词 + 严重/轻微 + 备注
+        <textarea id="paste" rows="3" placeholder="地漏 严重 排水慢反味&#10;空鼓 轻微 客厅东墙"></textarea></label>
+      <button id="btnPaste" class="primary">导入问题</button>
+      <div class="grid2" style="margin-top:12px">
+        <label>自定义项名称<input id="cName" maxlength="60" placeholder="如：新风系统出风"></label>
+        <label>所属区域<select id="cSection"></select></label>
+      </div>
+      <label class="check"><input type="checkbox" id="cMust"> 设为必查项（未查拦截报告）</label>
+      <button id="btnCustom" class="primary">添加自定义项</button>
+    </details>
+  </section>
+
+  <div id="sections"></div>
+
+  <section class="card" aria-label="整改清单与导出">
+    <h2>整改清单</h2>
+    <ol id="rectify" class="rectify"></ol>
+    <p id="rectifyEmpty" class="hint">暂无问题项。把检查项标为轻微/严重后自动汇总，按严重优先排序。</p>
+    <div class="row wrap">
+      <button id="btnReport" class="primary">复制验房报告</button>
+      <button id="btnDraft" class="ghost">复制草稿（未达标时）</button>
+      <button id="btnPrint" class="ghost">打印报告</button>
+      <button id="btnCSV" class="ghost">导出 CSV</button>
+      <button id="btnJSON" class="ghost">导出 JSON</button>
+      <label class="ghost file">导入 JSON<input id="fileJSON" type="file" accept=".json,application/json" hidden></label>
+    </div>
+    <p class="hint">建议整改期限（严重7天/轻微30天）仅供与开发商、卖方或房东协商参考；本工具为业主自验辅助，不替代专业验房机构检测，涉及结构、燃气、电气安全请找专业人员。</p>
+  </section>
+</main>
+<footer>验房哨 HomeCheck v1.0.0 · 纯本地离线 PWA · <a href="https://github.com/jk1186439-dotcom/homecheck-studio">GitHub</a></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<section id="printArea" aria-hidden="true"></section>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
